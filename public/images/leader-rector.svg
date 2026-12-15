@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="leader-rector.svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F4F3F7"/><stop offset="100%" stop-color="#E3E2E6"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D8E2FF" stroke-opacity="0.08" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/><rect width="800" height="1000" fill="url(#grid)"/>
+  
+  <rect width="800" height="1000" fill="#E9E7EC"/>
+  <rect width="800" height="1000" fill="url(#g)" opacity="0.08"/>
+  <circle cx="400" cy="360" r="170" fill="#0F2C59" fill-opacity="0.12"/>
+  <circle cx="400" cy="330" r="95" fill="#0F2C59" fill-opacity="0.25"/>
+  <ellipse cx="400" cy="760" rx="240" ry="260" fill="#0F2C59" fill-opacity="0.25"/>
+  <rect x="0" y="820" width="800" height="180" fill="#00173B"/>
+  <text x="400" y="895" font-family="Georgia,serif" font-size="34" fill="#FFFFFF" text-anchor="middle">Prof. Dr. H. Suryaman Pratama, M.Si.</text>
+  <text x="400" y="935" font-family="Arial,sans-serif" font-size="20" fill="#FED65B" text-anchor="middle" letter-spacing="3">REKTOR URI</text>
+
+</svg>

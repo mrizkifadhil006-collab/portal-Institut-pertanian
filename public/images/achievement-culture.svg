@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="achievement-culture.svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F2C59"/><stop offset="100%" stop-color="#00173B"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#D8E2FF" stroke-opacity="0.07" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#grid)"/>
+  
+  <g transform="translate(600,320)">
+    <path d="M-140 120 Q-160 -40 -40 -100 Q0 -140 40 -100 Q160 -40 140 120 Z" fill="#D8E2FF" fill-opacity="0.12" stroke="#FED65B" stroke-width="3"/>
+    <path d="M0 -120 L0 120" stroke="#FED65B" stroke-width="3"/>
+    <path d="M-90 -40 Q-40 0 -90 60 M90 -40 Q40 0 90 60" fill="none" stroke="#D8E2FF" stroke-opacity="0.7" stroke-width="3"/>
+    <circle cx="0" cy="-150" r="18" fill="#FED65B"/>
+  </g>
+
+  <rect x="0" y="605" width="1200" height="70" fill="#00173B" fill-opacity="0.55"/>
+  <text x="40" y="647" font-family="Georgia,serif" font-size="28" fill="#F4F3F7">Prestasi Budaya</text>
+  <rect x="40" y="657" width="80" height="4" rx="2" fill="#FED65B"/>
+</svg>

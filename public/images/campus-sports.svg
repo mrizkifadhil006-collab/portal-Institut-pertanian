@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="campus-sports.svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F2C59"/><stop offset="100%" stop-color="#00173B"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D8E2FF" stroke-opacity="0.08" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/><rect width="1200" height="800" fill="url(#grid)"/>
+  
+  <g transform="translate(120,150)">
+    <rect x="0" y="290" width="960" height="20" rx="4" fill="#D8E2FF" fill-opacity="0.12"/>
+    <rect x="120" y="90" width="720" height="200" rx="10" fill="#D8E2FF" fill-opacity="0.10" stroke="#D8E2FF" stroke-opacity="0.25"/>
+    <path d="M120 140 Q480 40 840 140" fill="none" stroke="#FED65B" stroke-width="6" fill-opacity="0.8"/>
+    <rect x="240" y="150" width="480" height="130" rx="4" fill="#15803D" fill-opacity="0.25" stroke="#D8E2FF" stroke-opacity="0.5"/>
+    <rect x="450" y="150" width="60" height="130" fill="none" stroke="#D8E2FF" stroke-opacity="0.6"/>
+    <circle cx="480" cy="215" r="48" fill="none" stroke="#D8E2FF" stroke-opacity="0.7" stroke-width="3"/>
+    <circle cx="480" cy="215" r="4" fill="#FED65B"/>
+    <rect x="240" y="185" width="50" height="60" fill="none" stroke="#D8E2FF" stroke-opacity="0.6"/>
+    <rect x="670" y="185" width="50" height="60" fill="none" stroke="#D8E2FF" stroke-opacity="0.6"/>
+    <g fill="#FED65B" fill-opacity="0.45">
+      <circle cx="80" cy="245" r="30"/><rect x="75" y="245" width="10" height="45" rx="3"/>
+      <circle cx="900" cy="245" r="30"/><rect x="895" y="245" width="10" height="45" rx="3"/>
+    </g>
+  </g>
+  <text x="600" y="700" font-family="Georgia,serif" font-size="40" fill="#D8E2FF" text-anchor="middle">Kompleks Olahraga Mahasiswa</text>
+
+</svg>

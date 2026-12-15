@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="campus-building.svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F2C59"/>
+      <stop offset="100%" stop-color="#00173B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D96A"/>
+      <stop offset="100%" stop-color="#C89D1C"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D8E2FF" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  
+  <g transform="translate(150,170)">
+    <rect x="0" y="260" width="900" height="20" rx="4" fill="#D8E2FF" fill-opacity="0.12"/>
+    <rect x="180" y="80" width="540" height="180" rx="6" fill="#D8E2FF" fill-opacity="0.12" stroke="#D8E2FF" stroke-opacity="0.25"/>
+    <polygon points="450,0 140,90 760,90" fill="#FED65B" fill-opacity="0.82"/>
+    <rect x="430" y="-30" width="10" height="35" fill="#FED65B"/><rect x="440" y="-30" width="30" height="16" fill="#D4AF37"/>
+    <rect x="410" y="160" width="80" height="100" rx="4" fill="#00173B" stroke="#FED65B" stroke-opacity="0.6"/>
+    <g fill="#D8E2FF" fill-opacity="0.32">
+      <rect x="220" y="120" width="55" height="55" rx="3"/><rect x="290" y="120" width="55" height="55" rx="3"/><rect x="340" y="120" width="55" height="55" rx="3"/>
+      <rect x="505" y="120" width="55" height="55" rx="3"/><rect x="575" y="120" width="55" height="55" rx="3"/><rect x="625" y="120" width="55" height="55" rx="3"/>
+      <rect x="220" y="190" width="55" height="55" rx="3"/><rect x="290" y="190" width="55" height="55" rx="3"/><rect x="340" y="190" width="55" height="55" rx="3"/>
+      <rect x="505" y="190" width="55" height="55" rx="3"/><rect x="575" y="190" width="55" height="55" rx="3"/><rect x="625" y="190" width="55" height="55" rx="3"/>
+    </g>
+    <g fill="#FED65B" fill-opacity="0.35"><circle cx="90" cy="220" r="45"/><rect x="83" y="220" width="14" height="60" rx="4"/>
+    <circle cx="810" cy="220" r="45"/><rect x="803" y="220" width="14" height="60" rx="4"/></g>
+  </g>
+  <text x="600" y="700" font-family="Georgia,serif" font-size="40" fill="#D8E2FF" text-anchor="middle">Gedung Kampus URI</text>
+
+</svg>

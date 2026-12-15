@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="achievement-mootcourt.svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F2C59"/><stop offset="100%" stop-color="#00173B"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#D8E2FF" stroke-opacity="0.07" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#g)"/><rect width="1200" height="675" fill="url(#grid)"/>
+  
+  <g transform="translate(600,320)" stroke="#FED65B" stroke-width="4" fill="none">
+    <line x1="0" y1="-140" x2="0" y2="120"/>
+    <line x1="-140" y1="-60" x2="140" y2="-60"/>
+    <circle cx="0" cy="-100" r="18" fill="#FED65B" stroke="none"/>
+    <path d="M-140 -60 L-180 20 A40 40 0 0 0 -100 20 Z" fill="#D8E2FF" fill-opacity="0.2"/>
+    <path d="M140 -60 L100 20 A40 40 0 0 0 180 20 Z" fill="#D8E2FF" fill-opacity="0.2"/>
+    <rect x="-70" y="120" width="140" height="20" rx="4" fill="#FED65B" stroke="none"/>
+  </g>
+
+  <rect x="0" y="605" width="1200" height="70" fill="#00173B" fill-opacity="0.55"/>
+  <text x="40" y="647" font-family="Georgia,serif" font-size="28" fill="#F4F3F7">Prestasi Hukum</text>
+  <rect x="40" y="657" width="80" height="4" rx="2" fill="#FED65B"/>
+</svg>
