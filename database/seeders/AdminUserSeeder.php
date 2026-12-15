@@ -28,6 +28,7 @@ class AdminUserSeeder extends Seeder
             ['email' => $email],
             [
                 'name' => 'Administrator URI',
+                'role' => User::ROLE_ADMIN,
                 'password' => Hash::make($password),
                 'email_verified_at' => now(),
             ]

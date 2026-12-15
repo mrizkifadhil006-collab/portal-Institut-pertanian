@@ -34,10 +34,17 @@
         </nav>
 
         <div class="hidden lg:flex items-center gap-gutter-sm">
-            <a href="#" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
-                <span>Portal Admin</span>
-            </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                    <span>Dashboard Admin</span>
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                    <span>Portal Admin</span>
+                </a>
+            @endauth
         </div>
 
         <button type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
@@ -59,10 +66,17 @@
                     </span>
                 </a>
             @endforeach
-            <a href="#" class="mt-gutter-md inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-3 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
-                <span>Portal Admin</span>
-            </a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="mt-gutter-md inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-3 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                    <span>Dashboard Admin</span>
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="mt-gutter-md inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-3 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                    <span>Portal Admin</span>
+                </a>
+            @endauth
         </nav>
     </div>
 </header>
