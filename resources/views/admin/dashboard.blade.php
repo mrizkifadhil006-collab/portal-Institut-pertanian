@@ -1,5 +1,5 @@
 <x-layouts.admin title="Dashboard Admin" pageTitle="Ringkasan Dashboard Admin" moduleCode="MODUL-DASHBOARD">
-    <section aria-label="Statistik Portal" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <section aria-label="Statistik Portal" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 shadow-sm flex flex-col gap-2">
             <header class="flex items-center justify-between">
                 <h2 class="font-label text-label-md text-light-on-surface-variant">Total Berita</h2>
@@ -23,6 +23,14 @@
             </header>
             <p class="font-headline text-headline-lg text-light-primary tabular-nums">{{ $stats['users'] }}</p>
             <span class="font-body text-body-sm text-light-on-surface-variant">Akun admin & editor</span>
+        </article>
+        <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 shadow-sm flex flex-col gap-2">
+            <header class="flex items-center justify-between">
+                <h2 class="font-label text-label-md text-light-on-surface-variant">Total Pengumuman</h2>
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">campaign</span>
+            </header>
+            <p class="font-headline text-headline-lg text-light-primary tabular-nums">{{ $stats['announcements'] }}</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Informasi kampus terbaru</span>
         </article>
     </section>
 
@@ -62,6 +70,58 @@
                         <tr>
                             <td colspan="4" class="px-4 py-8 text-center text-body-md text-light-on-surface-variant">Belum ada data berita.</td>
                         </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+            <div class="px-6 py-4 border-b border-light-outline-variant">
+                <h2 class="font-headline text-headline-md text-light-primary">Prestasi Terbaru</h2>
+            </div>
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                        <th class="px-4 py-3 font-label text-label-md text-light-primary">Judul</th>
+                        <th class="px-4 py-3 font-label text-label-md text-light-primary">Tingkat</th>
+                        <th class="px-4 py-3 font-label text-label-md text-light-primary">Tahun</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                    @forelse($recentAchievements as $item)
+                        <tr class="hover:bg-light-surface-container-low">
+                            <td class="px-4 py-3 text-body-md text-light-on-surface">{{ $item->title }}</td>
+                            <td class="px-4 py-3 text-body-sm text-light-on-surface-variant">{{ $item->level }}</td>
+                            <td class="px-4 py-3 text-body-sm text-light-on-surface-variant tabular-nums">{{ $item->year }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" class="px-4 py-6 text-center text-body-md text-light-on-surface-variant">Belum ada data prestasi.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+            <div class="px-6 py-4 border-b border-light-outline-variant">
+                <h2 class="font-headline text-headline-md text-light-primary">Pengumuman Terbaru</h2>
+            </div>
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                        <th class="px-4 py-3 font-label text-label-md text-light-primary">Judul</th>
+                        <th class="px-4 py-3 font-label text-label-md text-light-primary">Tanggal</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                    @forelse($recentAnnouncements as $item)
+                        <tr class="hover:bg-light-surface-container-low">
+                            <td class="px-4 py-3 text-body-md text-light-on-surface">{{ $item->title }}</td>
+                            <td class="px-4 py-3 text-body-sm text-light-on-surface-variant tabular-nums">{{ optional($item->published_at)->format('d M Y') ?? '-' }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="2" class="px-4 py-6 text-center text-body-md text-light-on-surface-variant">Belum ada pengumuman.</td></tr>
                     @endforelse
                 </tbody>
             </table>

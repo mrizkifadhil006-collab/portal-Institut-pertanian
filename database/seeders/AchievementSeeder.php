@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Achievement;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class AchievementSeeder extends Seeder
 {
@@ -118,7 +119,10 @@ class AchievementSeeder extends Seeder
                     'name' => $item['name'],
                     'year' => $item['year'],
                 ],
-                array_merge($item, ['user_id' => $admin?->id])
+                array_merge($item, [
+                    'user_id' => $admin?->id,
+                    'slug' => Str::slug($item['title']).'-'.$item['year'],
+                ])
             );
         }
     }

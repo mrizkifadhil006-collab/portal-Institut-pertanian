@@ -28,6 +28,7 @@
                 @php($menu = [
                     ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'admin.dashboard', 'active' => request()->routeIs('admin.dashboard'), 'show' => true],
                     ['label' => 'Kelola Berita', 'icon' => 'newspaper', 'route' => 'admin.news.index', 'active' => request()->routeIs('admin.news.*'), 'show' => $user?->hasRole(\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_EDITOR)],
+                    ['label' => 'Kelola Prestasi', 'icon' => 'emoji_events', 'route' => 'admin.achievements.index', 'active' => request()->routeIs('admin.achievements.*'), 'show' => $user?->hasRole(\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_EDITOR)],
                     ['label' => 'Pengumuman', 'icon' => 'campaign', 'route' => 'admin.announcements.index', 'active' => request()->routeIs('admin.announcements.*'), 'show' => $user?->hasRole(\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_EDITOR)],
                     ['label' => 'Manajemen Pengguna', 'icon' => 'group', 'route' => 'admin.users.index', 'active' => request()->routeIs('admin.users.*'), 'show' => $user?->isAdmin()],
                 ])
@@ -84,6 +85,16 @@
         <main class="flex-1 p-8 flex flex-col gap-6">
             @if(session('status'))
                 <div class="rounded border border-success/20 bg-success-container px-4 py-3 text-on-success-container font-body text-body-md">{{ session('status') }}</div>
+            @endif
+            @if($errors->any())
+                <div class="rounded border border-light-error/30 bg-light-error-container px-4 py-3 text-light-on-error-container" role="alert">
+                    <p class="font-label text-label-lg">Periksa kembali isian berikut:</p>
+                    <ul class="mt-2 list-disc list-inside text-body-sm">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
             {{ $slot }}
         </main>

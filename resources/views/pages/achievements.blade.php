@@ -62,6 +62,10 @@
                     <a href="{{ route('achievements') }}" class="mt-gutter-md inline-flex items-center gap-2 rounded border border-light-outline-variant px-5 py-2.5 font-label text-label-lg text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">Reset filter</a>
                 </div>
             @endif
+
+            @if ($achievements->hasPages())
+                <div class="mt-gutter-xl">{{ $achievements->links() }}</div>
+            @endif
         </div>
     </section>
 </x-layouts.app>

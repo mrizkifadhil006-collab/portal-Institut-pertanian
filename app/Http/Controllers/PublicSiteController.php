@@ -2,20 +2,50 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Achievement;
+use App\Models\Announcement;
+use App\Models\NewsPost;
+use App\Support\ContentImage;
 use Illuminate\View\View;
 
 class PublicSiteController extends Controller
 {
     public function home(): View
     {
-        $news = $this->newsItems();
+        $latestNews = NewsPost::query()
+            ->published()
+            ->latest('published_at')
+            ->latest()
+            ->limit(4)
+            ->get()
+            ->map(fn (NewsPost $post): array => $this->newsToArray($post))
+            ->all();
+
+        $achievements = Achievement::query()
+            ->published()
+            ->latest('published_at')
+            ->latest()
+            ->limit(3)
+            ->get()
+            ->map(fn (Achievement $achievement): array => $this->achievementToArray($achievement))
+            ->all();
+
+        $announcements = Announcement::query()
+            ->published()
+            ->latest('published_at')
+            ->latest()
+            ->limit(3)
+            ->get()
+            ->map(fn (Announcement $announcement): array => $this->announcementToArray($announcement))
+            ->all();
+
         return view('pages.home', [
             'slides' => $this->heroSlides(),
             'stats' => $this->stats(),
             'leader' => $this->leader(),
-            'announcements' => $this->announcements(),
-            'latestNews' => array_slice($news, 0, 4),
-            'achievements' => array_slice($this->achievementItems(), 0, 3),
+            'announcements' => $announcements,
+            'latestNews' => $latestNews,
+            'achievements' => $achievements,
             'faculties' => array_slice($this->faculties(), 0, 6),
             'facilities' => array_slice($this->facilityItems(), 0, 4),
             'testimonials' => $this->testimonials(),
@@ -61,23 +91,28 @@ class PublicSiteController extends Controller
     {
         $category = request('kategori');
         $q = trim((string) request('q', ''));
-        $items = $this->newsItems();
-        $categories = array_values(array_unique(array_map(fn ($n) => $n['category'], $items)));
 
-        $filtered = array_values(array_filter($items, function ($n) use ($category, $q) {
-            $matchCat = !$category || $category === 'Semua' || $n['category'] === $category;
-            $hay = mb_strtolower($n['title'] . ' ' . $n['excerpt']);
-            $matchQ = $q === '' || str_contains($hay, mb_strtolower($q));
-            return $matchCat && $matchQ;
-        }));
+        $query = NewsPost::query()
+            ->published()
+            ->when($category && $category !== 'Semua', fn ($builder) => $builder->where('category', $category))
+            ->searchLike($q, ['title', 'excerpt', 'author_name', 'category'])
+            ->latest('published_at')
+            ->latest();
 
-        $featured = $filtered[0] ?? ($items[0] ?? null);
-        $rest = $featured ? array_values(array_filter($filtered, fn ($n) => $n['slug'] !== $featured['slug'])) : $filtered;
+        $featured = (clone $query)->featured()->first() ?? (clone $query)->first();
+        $news = (clone $query)
+            ->when($featured, fn ($builder) => $builder->whereKeyNot($featured->getKey()))
+            ->paginate(12)
+            ->withQueryString();
+
+        $news->setCollection($news->getCollection()->map(
+            fn (NewsPost $post): array => $this->newsToArray($post)
+        ));
 
         return view('pages.news.index', [
-            'featured' => $featured,
-            'news' => $rest,
-            'categories' => $categories,
+            'featured' => $featured ? $this->newsToArray($featured) : null,
+            'news' => $news,
+            'categories' => NewsPost::query()->published()->distinct()->orderBy('category')->pluck('category')->all(),
             'activeCategory' => $category ?: 'Semua',
             'q' => $q,
         ]);
@@ -85,14 +120,20 @@ class PublicSiteController extends Controller
 
     public function newsShow(string $slug): View
     {
-        $items = $this->newsItems();
-        $article = collect($items)->firstWhere('slug', $slug);
-        abort_unless($article, 404);
-        $related = array_values(array_filter($items, fn ($n) => $n['slug'] !== $slug));
-        $related = array_slice($related, 0, 3);
+        $article = NewsPost::query()->published()->where('slug', $slug)->firstOrFail();
+
+        $related = NewsPost::query()
+            ->published()
+            ->whereKeyNot($article->getKey())
+            ->latest('published_at')
+            ->latest()
+            ->limit(3)
+            ->get()
+            ->map(fn (NewsPost $post): array => $this->newsToArray($post))
+            ->all();
 
         return view('pages.news.show', [
-            'article' => $article,
+            'article' => $this->newsToArray($article),
             'related' => $related,
         ]);
     }
@@ -101,18 +142,23 @@ class PublicSiteController extends Controller
     {
         $level = request('tingkat');
         $q = trim((string) request('q', ''));
-        $items = $this->achievementItems();
         $levels = ['Semua', 'Internasional', 'Nasional', 'Wilayah'];
 
-        $filtered = array_values(array_filter($items, function ($a) use ($level, $q) {
-            $matchLevel = !$level || $level === 'Semua' || $a['level'] === $level;
-            $hay = mb_strtolower($a['title'] . ' ' . $a['name'] . ' ' . $a['unit']);
-            $matchQ = $q === '' || str_contains($hay, mb_strtolower($q));
-            return $matchLevel && $matchQ;
-        }));
+        $achievements = Achievement::query()
+            ->published()
+            ->when($level && $level !== 'Semua', fn ($builder) => $builder->where('level', $level))
+            ->searchLike($q, ['title', 'name', 'unit', 'category'])
+            ->latest('published_at')
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        $achievements->setCollection($achievements->getCollection()->map(
+            fn (Achievement $achievement): array => $this->achievementToArray($achievement)
+        ));
 
         return view('pages.achievements', [
-            'achievements' => $filtered,
+            'achievements' => $achievements,
             'levels' => $levels,
             'activeLevel' => $level ?: 'Semua',
             'q' => $q,
@@ -170,12 +216,13 @@ class PublicSiteController extends Controller
         ];
     }
 
-    private function announcements(): array
+    /** @return array<string, mixed> */
+    private function announcementToArray(Announcement $announcement): array
     {
         return [
-            ['date' => '10 Mei 2026', 'title' => 'Jadwal Her-Registrasi Semester Gasal 2026/2027', 'desc' => 'Her-registrasi mahasiswa lama dibuka 1–15 Juli 2026 melalui SIAKAD.'],
-            ['date' => '5 Mei 2026', 'title' => 'Pengumuman Beasiswa Unggulan Republik 2026', 'desc' => 'Pendaftaran beasiswa prestasi dibuka bagi mahasiswa aktif semester 2–6.'],
-            ['date' => '28 Apr 2026', 'title' => 'Pemeliharaan Sistem SIAKAD Terjadwal', 'desc' => 'Layanan SIAKAD tidak dapat diakses pada 2 Mei 2026 pukul 22.00–02.00 WIB.'],
+            'date' => optional($announcement->published_at)->translatedFormat('d M Y') ?? '-',
+            'title' => $announcement->title,
+            'desc' => $announcement->excerpt,
         ];
     }
 
@@ -218,48 +265,35 @@ class PublicSiteController extends Controller
         ];
     }
 
-    private function newsItems(): array
+    /** @return array<string, mixed> */
+    private function newsToArray(NewsPost $post): array
     {
         return [
-            ['slug' => 'uri-resmikan-pusat-riset-ai-robotika', 'category' => 'Riset & Inovasi', 'title' => 'URI Resmikan Pusat Riset Kecerdasan Buatan & Robotika Nasional', 'excerpt' => 'Pusat riset baru ini menjadi wadah kolaborasi peneliti lintas fakultas dan mitra industri untuk pengembangan AI dan robotika yang berdampak bagi bangsa.', 'date' => '12 Mei 2026', 'date_iso' => '2026-05-12', 'author' => 'Humas URI', 'image' => asset('images/news-research.svg'), 'featured' => true, 'body' => [
-                'Universitas Republik Indonesia secara resmi meresmikan Pusat Riset Kecerdasan Buatan dan Robotika Nasional sebagai langkah strategis memperkuat ekosistem inovasi kampus. Fasilitas ini diharapkan menjadi pusat kolaborasi antara peneliti, mahasiswa, dan mitra industri dalam mengembangkan solusi teknologi yang relevan dengan kebutuhan nasional.',
-                'Peresmian ditandai dengan penandatanganan nota kerja sama bersama sejumlah mitra industri teknologi dan lembaga riset nasional. Dalam sambutannya, Rektor menyampaikan bahwa pusat riset ini akan fokus pada pengembangan kecerdasan buatan yang etis, robotika terapan, serta penguatan talenta digital Indonesia.',
-                'Pusat riset ini dilengkapi laboratorium komputasi performa tinggi, ruang kolaborasi, serta area pengujian robot otonom. Selain mendukung kegiatan riset, fasilitas ini juga akan menjadi ruang pembelajaran mahasiswa dari berbagai fakultas untuk terlibat dalam proyek nyata berbasis teknologi.'
-            ]],
-            ['slug' => 'simposium-asean-ketahanan-energi-transisi-hijau', 'category' => 'Akademik', 'title' => 'Simposium ASEAN: Ketahanan Energi & Transisi Hijau', 'excerpt' => 'URI menjadi tuan rumah simposium internasional yang menghadirkan akademisi dan pemangku kebijakan dari 10 negara anggota ASEAN.', 'date' => '8 Mei 2026', 'date_iso' => '2026-05-08', 'author' => 'Fakultas Teknik', 'image' => asset('images/news-symposium.svg'), 'featured' => false, 'body' => [
-                'Universitas Republik Indonesia menyelenggarakan Simposium ASEAN tentang Ketahanan Energi dan Transisi Hijau yang menghadirkan 42 akademisi terkemuka dari 10 negara anggota ASEAN. Forum ini membahas strategi transisi energi yang adil dan berkelanjutan di kawasan Asia Tenggara.',
-                'Kegiatan ini menjadi ruang pertukaran pengetahuan antara perguruan tinggi, pemerintah, dan industri dalam merespons tantangan perubahan iklim. Para peserta menekankan pentingnya kolaborasi riset lintas negara untuk mempercepat pengembangan energi bersih.'
-            ]],
-            ['slug' => 'akses-terbuka-120-ribu-jurnal-ilmiah', 'category' => 'Layanan Kampus', 'title' => 'Akses Terbuka 120.000 Jurnal Ilmiah Internasional', 'excerpt' => 'Perpustakaan Pusat URI memperluas akses jurnal digital untuk mendukung riset mahasiswa dan dosen di seluruh fakultas.', 'date' => '5 Mei 2026', 'date_iso' => '2026-05-05', 'author' => 'Perpustakaan Pusat', 'image' => asset('images/news-library.svg'), 'featured' => false, 'body' => [
-                'Perpustakaan Pusat Universitas Republik Indonesia meluncurkan layanan akses terbuka ke lebih dari 120.000 jurnal ilmiah internasional. Langkah ini diambil untuk memperkuat budaya riset dan memudahkan sivitas akademika dalam menemukan referensi ilmiah berkualitas.',
-                'Layanan ini dapat diakses melalui akun SIAKAD bagi seluruh mahasiswa dan dosen. Perpustakaan juga menyediakan pendampingan literasi informasi untuk membantu pengguna memaksimalkan pemanfaatan sumber daya digital.'
-            ]],
-            ['slug' => 'inovasi-rover-otonom-mahasiswa-teknik', 'category' => 'Kemahasiswaan', 'title' => 'Inovasi Rover Otonom Karya Mahasiswa Fakultas Teknik', 'excerpt' => 'Tim mahasiswa URI berhasil mengembangkan rover otonom untuk misi pencarian dan penyelamatan di medan bencana.', 'date' => '1 Mei 2026', 'date_iso' => '2026-05-01', 'author' => 'Fakultas Teknik', 'image' => asset('images/news-robotics.svg'), 'featured' => false, 'body' => [
-                'Tim robotika Fakultas Teknik Universitas Republik Indonesia memperkenalkan rover otonom karya mahasiswa yang dirancang untuk membantu misi pencarian dan penyelamatan di medan bencana. Rover ini mampu memetakan area, mendeteksi hambatan, dan mengirimkan data visual secara real-time.',
-                'Pengembangan rover melibatkan kolaborasi mahasiswa lintas program studi, mulai dari teknik elektro, informatika, hingga teknik mesin. Inovasi ini menjadi bukti nyata kemampuan mahasiswa URI dalam menghadirkan teknologi yang bermanfaat bagi kemanusiaan.'
-            ]],
-            ['slug' => 'wisuda-semester-gasal-3420-lulusan', 'category' => 'Wisuda', 'title' => 'URI Kukuhkan 3.420 Lulusan Pada Wisuda Semester Gasal', 'excerpt' => 'Wisuda semester gasal ini meneguhkan komitmen URI dalam mencetak lulusan yang kompeten, berkarakter, dan siap berkontribusi.', 'date' => '25 Apr 2026', 'date_iso' => '2026-04-25', 'author' => 'Biro Akademik', 'image' => asset('images/news-graduation.svg'), 'featured' => false, 'body' => [
-                'Universitas Republik Indonesia menggelar wisuda semester gasal dengan mengukuhkan 3.420 lulusan dari berbagai fakultas. Acara berlangsung khidmat di Balairung dan Pusat Konvensi URI dengan dihadiri oleh pimpinan universitas, dosen, serta keluarga wisudawan.',
-                'Rektor dalam pidatonya mengajak para lulusan untuk terus belajar, menjaga integritas, dan memberikan kontribusi nyata bagi masyarakat. URI juga menekankan pentingnya jejaring alumni untuk memperkuat dampak lulusan di berbagai bidang.'
-            ]],
-            ['slug' => 'kerja-sama-riset-kyoto-university', 'category' => 'Kerja Sama', 'title' => 'Penandatanganan Nota Kesepahaman Riset Bersama Kyoto University', 'excerpt' => 'Kolaborasi ini mencakup pertukaran peneliti, publikasi bersama, dan pengembangan program riset strategis.', 'date' => '20 Apr 2026', 'date_iso' => '2026-04-20', 'author' => 'Kantor Urusan Internasional', 'image' => asset('images/news-partnership.svg'), 'featured' => false, 'body' => [
-                'Universitas Republik Indonesia menandatangani nota kesepahaman riset dengan Kyoto University, Jepang. Kerja sama ini meliputi pertukaran peneliti, publikasi ilmiah bersama, serta pengembangan program riset strategis di bidang ketahanan lingkungan dan teknologi berkelanjutan.',
-                'Melalui kemitraan ini, URI memperluas jejaring internasional sekaligus membuka peluang bagi mahasiswa dan dosen untuk terlibat dalam kolaborasi global yang berdampak.'
-            ]],
+            'slug' => $post->slug,
+            'category' => $post->category,
+            'title' => $post->title,
+            'excerpt' => $post->excerpt,
+            'date' => optional($post->published_at)->translatedFormat('d M Y') ?? '-',
+            'date_iso' => optional($post->published_at)->toDateString(),
+            'author' => $post->author_name,
+            'image' => ContentImage::url($post->image_path, 'images/news-research.svg'),
+            'featured' => (bool) $post->is_featured,
+            'body' => is_array($post->body) ? array_values($post->body) : [],
         ];
     }
 
-    private function achievementItems(): array
+    /** @return array<string, mixed> */
+    private function achievementToArray(Achievement $achievement): array
     {
         return [
-            ['name' => 'Tim Garuda-URI', 'unit' => 'Fakultas Teknik & Rekayasa', 'title' => 'Medali Emas Asia-Pacific Autonomous Robotics 2026', 'level' => 'Internasional', 'year' => '2026', 'category' => 'Robotika', 'image' => asset('images/achievement-robotics.svg'), 'desc' => 'Meraih medali emas melalui inovasi rover otonom untuk misi pencarian dan penyelamatan.'],
-            ['name' => 'Nadia Larasati & Tim', 'unit' => 'Fakultas Hukum', 'title' => 'Best Oralist Jessup International Law Moot Court', 'level' => 'Internasional', 'year' => '2026', 'category' => 'Hukum', 'image' => asset('images/achievement-mootcourt.svg'), 'desc' => 'Penghargaan Best Oralist pada kompetisi peradilan semu hukum internasional bergengsi.'],
-            ['name' => 'Aldo Prasetyo', 'unit' => 'Fakultas Ilmu Komputer', 'title' => 'Silver Medal ICPC Asia Regional Programming Contest', 'level' => 'Internasional', 'year' => '2025', 'category' => 'Teknologi', 'image' => asset('images/achievement-coding.svg'), 'desc' => 'Medali perak pada kontes pemrograman ICPC tingkat regional Asia.'],
-            ['name' => 'Tim PKM-Center URI', 'unit' => 'Pusat Kemahasiswaan', 'title' => 'Juara Umum Pekan Ilmiah Mahasiswa Nasional (PIMNAS) ke-39', 'level' => 'Nasional', 'year' => '2026', 'category' => 'Riset', 'image' => asset('images/achievement-research.svg'), 'desc' => 'Juara umum berkat kontribusi medali emas terbanyak dari berbagai bidang PKM.'],
-            ['name' => 'Sinta Maharani', 'unit' => 'Fakultas Ekonomi & Bisnis', 'title' => 'Juara 1 Kompetisi Pasar Modal & Analisis Keuangan Nasional', 'level' => 'Nasional', 'year' => '2026', 'category' => 'Bisnis', 'image' => asset('images/achievement-business.svg'), 'desc' => 'Juara pertama analisis investasi pada kompetisi pasar modal tingkat nasional.'],
-            ['name' => 'Tim KKN Desa Mandiri', 'unit' => 'Fakultas Kedokteran & FISIP', 'title' => 'Penghargaan Inovasi Kesehatan Masyarakat Kemendikbudristek', 'level' => 'Nasional', 'year' => '2025', 'category' => 'Pengabdian', 'image' => asset('images/achievement-community.svg'), 'desc' => 'Penghargaan atas program inovasi kesehatan masyarakat berbasis pemberdayaan desa.'],
-            ['name' => 'Dewi Anggraini', 'unit' => 'Fakultas Ilmu Budaya', 'title' => 'Juara 1 Duta Bahasa Tingkat Provinsi', 'level' => 'Wilayah', 'year' => '2026', 'category' => 'Budaya', 'image' => asset('images/achievement-culture.svg'), 'desc' => 'Terpilih sebagai Duta Bahasa tingkat provinsi atas kontribusi pelestarian bahasa Indonesia.'],
-            ['name' => 'Rizky Ramadhan', 'unit' => 'Fakultas Pertanian', 'title' => 'Inovator Muda Agroteknologi Wilayah Barat', 'level' => 'Wilayah', 'year' => '2025', 'category' => 'Pertanian', 'image' => asset('images/achievement-agri.svg'), 'desc' => 'Inovasi teknologi tepat guna untuk peningkatan produktivitas pertanian berkelanjutan.'],
+            'name' => $achievement->name,
+            'unit' => $achievement->unit,
+            'title' => $achievement->title,
+            'level' => $achievement->level,
+            'year' => (string) $achievement->year,
+            'category' => $achievement->category,
+            'image' => ContentImage::url($achievement->image_path, 'images/achievement-research.svg'),
+            'desc' => $achievement->description,
         ];
     }
 }

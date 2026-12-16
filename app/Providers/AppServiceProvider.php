@@ -2,7 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Achievement;
+use App\Models\Announcement;
+use App\Models\NewsPost;
 use App\Models\User;
+use App\Policies\AchievementPolicy;
+use App\Policies\AnnouncementPolicy;
+use App\Policies\NewsPostPolicy;
 use App\Policies\UserPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -26,6 +32,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(NewsPost::class, NewsPostPolicy::class);
+        Gate::policy(Achievement::class, AchievementPolicy::class);
+        Gate::policy(Announcement::class, AnnouncementPolicy::class);
         Gate::define('manage-users', fn (User $user) => $user->isAdmin());
 
         RateLimiter::for('login', function (Request $request) {

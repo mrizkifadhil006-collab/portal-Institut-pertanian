@@ -34,6 +34,19 @@ class AdminUserSeeder extends Seeder
             ]
         );
 
+        $editorEmail = env('EDITOR_EMAIL', 'editor@uri.ac.id');
+        $editorPassword = env('EDITOR_PASSWORD', $password);
+
+        User::query()->updateOrCreate(
+            ['email' => $editorEmail],
+            [
+                'name' => 'Editor Konten URI',
+                'role' => User::ROLE_EDITOR,
+                'password' => Hash::make($editorPassword),
+                'email_verified_at' => now(),
+            ]
+        );
+
         if ($usedFallback) {
             $this->command?->warn('ADMIN_EMAIL/ADMIN_PASSWORD belum diset lengkap di .env. Seeder memakai fallback lokal. Segera set kredensial admin yang aman di .env.');
         }

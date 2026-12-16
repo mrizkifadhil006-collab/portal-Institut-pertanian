@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Searchable;
 use Database\Factories\NewsPostFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class NewsPost extends Model
 {
     /** @use HasFactory<NewsPostFactory> */
-    use HasFactory;
+    use HasFactory, Searchable;
 
     protected function casts(): array
     {
