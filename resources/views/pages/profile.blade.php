@@ -1,8 +1,8 @@
-﻿<x-layouts.app title="Profil" metaDescription="Profil Universitas Republik Indonesia: sejarah, visi, misi, nilai, dan pimpinan universitas.">
+<x-layouts.app title="Profil" metaDescription="Profil Institut Pertanian: sejarah, visi, misi, nilai, dan pimpinan universitas.">
     <x-page-header
         eyebrow="Tentang Universitas"
-        title="Profil Universitas Republik Indonesia"
-        description="Mengenal lebih dekat Universitas Republik Indonesia sebagai perguruan tinggi yang berkomitmen pada keunggulan, integritas, dan pengabdian bagi bangsa."
+        title="Profil Institut Pertanian"
+        description="Mengenal lebih dekat Institut Pertanian sebagai perguruan tinggi yang berkomitmen pada keunggulan, integritas, dan pengabdian bagi bangsa."
         :breadcrumbs="[['label' => 'Beranda', 'url' => route('home')], ['label' => 'Profil', 'url' => route('profile')]]"
     />
 
@@ -10,17 +10,17 @@
         <div class="container-page">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
                 <div class="lg:col-span-7">
-                    <p class="font-label text-label-md text-light-secondary uppercase tracking-[0.18em] mb-3">Tentang URI</p>
-                    <h2 class="font-headline text-headline-lg text-light-primary text-balance">Universitas yang Tumbuh Bersama Bangsa</h2>
+                    <p class="font-label text-label-md text-light-secondary uppercase tracking-[0.18em] mb-3">Tentang IP</p>
+                    <h2 class="font-headline text-headline-lg text-light-primary text-balance">Institut Pertanian untuk Kemajuan Agroindonesia</h2>
                     <div class="mt-gutter-lg space-y-4 text-body-lg text-light-on-surface leading-8">
-                        <p>Universitas Republik Indonesia (URI) adalah perguruan tinggi yang berdedikasi untuk menyelenggarakan pendidikan bermutu, mengembangkan riset yang berdampak, dan menjalankan pengabdian kepada masyarakat yang bermakna. Dengan semangat kebangsaan dan wawasan global, URI hadir sebagai ruang tumbuh bagi generasi pemimpin masa depan.</p>
-                        <p>Melalui 12 fakultas dan {{ collect($stats)->firstWhere('label','Program Studi')['value'] ?? '86' }} program studi terakreditasi, URI memadukan kekuatan ilmu pengetahuan, teknologi, dan nilai-nilai kemanusiaan. Kami percaya bahwa pendidikan tinggi harus mampu menjawab tantangan zaman sekaligus menjaga akar nilai integritas dan keadilan.</p>
-                        <p>Kampus URI dirancang sebagai ekosistem akademik yang kolaboratif: ruang kelas yang inspiratif, laboratorium riset terpadu, perpustakaan modern, hingga fasilitas kemahasiswaan yang mendukung pengembangan potensi secara utuh.</p>
+                        <p>Institut Pertanian (IP) adalah perguruan tinggi yang berdedikasi untuk menyelenggarakan pendidikan bermutu, mengembangkan riset yang berdampak, dan menjalankan pengabdian kepada masyarakat yang bermakna. Dengan semangat kebangsaan dan wawasan global, IP hadir sebagai ruang tumbuh bagi generasi pemimpin masa depan.</p>
+                        <p>Melalui 12 fakultas dan {{ collect($stats)->firstWhere('label','Program Studi')['value'] ?? '86' }} program studi terakreditasi, IP memadukan kekuatan ilmu pengetahuan, teknologi, dan nilai-nilai kemanusiaan. Kami percaya bahwa pendidikan tinggi harus mampu menjawab tantangan zaman sekaligus menjaga akar nilai integritas dan keadilan.</p>
+                        <p>Kampus IP dirancang sebagai ekosistem akademik yang kolaboratif: ruang kelas yang inspiratif, laboratorium riset terpadu, perpustakaan modern, hingga fasilitas kemahasiswaan yang mendukung pengembangan potensi secara utuh.</p>
                     </div>
                 </div>
                 <div class="lg:col-span-5">
                     <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-                        <img src="{{ asset('images/campus-building.svg') }}" alt="Gedung kampus Universitas Republik Indonesia" class="w-full h-full object-cover aspect-[4/3]" loading="lazy">
+                        <img src="{{ asset('images/campus-building.svg') }}" alt="Gedung kampus Institut Pertanian" class="w-full h-full object-cover aspect-[4/3]" loading="lazy">
                     </div>
                     <div class="grid grid-cols-2 gap-gutter-md mt-gutter-md">
                         @foreach (array_slice($stats, 0, 4) as $stat)
@@ -68,7 +68,7 @@
     <section class="py-section bg-light-surface">
         <div class="container-page">
             <div class="mb-gutter-xl">
-                <x-section-heading eyebrow="Nilai-Nilai" title="Nilai yang Kami Junjung" description="Nilai-nilai ini menjadi landasan seluruh sivitas akademika URI dalam berkarya dan mengabdi." align="center" />
+                <x-section-heading eyebrow="Nilai-Nilai" title="Nilai yang Kami Junjung" description="Nilai-nilai ini menjadi landasan seluruh sivitas akademika IP dalam berkarya dan mengabdi." align="center" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
                 @foreach ($values as $value)

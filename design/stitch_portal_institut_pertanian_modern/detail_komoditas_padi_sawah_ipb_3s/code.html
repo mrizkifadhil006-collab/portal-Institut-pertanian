@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Komoditas — Padi Sawah IPB 3S | Portal Institut Pertanian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#8A5A19',
+        'on-accent': '#FFFFFF',
+        'success': '#1B6E3D',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6300',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#86AF99',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E7DB',
+        'light-on-secondary-container': '#58685F',
+        'light-tertiary': '#401B1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A302F',
+        'light-on-tertiary-container': '#D29895',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#F9FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#B9CBBF',
+        'dark-on-secondary': '#25342C',
+        'dark-secondary-container': '#3D4D44',
+        'dark-on-secondary-container': '#ABBCB1',
+        'dark-tertiary': '#F5B7B4',
+        'dark-on-tertiary': '#4C2524',
+        'dark-tertiary-container': '#5A302F',
+        'dark-on-tertiary-container': '#D29895',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Topbar Kontak & Akses Cepat -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-1">
+          <span class="inline-flex items-center gap-1.5 font-body text-body-md text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md">Jl. Raya Kebun Percobaan No. 1, Bogor 16680</span>
+          </span>
+          <a href="mailto:humas@ip.ac.id" class="inline-flex items-center gap-1.5 font-body text-body-md text-light-on-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-md">humas@ip.ac.id</span>
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1" aria-label="Akses Cepat">
+          <a href="#siakad" class="font-label text-label-sm text-light-on-primary hover:underline" data-design-text-token="label-sm">SIAKAD</a>
+          <span class="text-light-on-primary-container" aria-hidden="true">•</span>
+          <a href="#elearning" class="font-label text-label-sm text-light-on-primary hover:underline" data-design-text-token="label-sm">E-Learning</a>
+          <span class="text-light-on-primary-container" aria-hidden="true">•</span>
+          <a href="#perpustakaan" class="font-label text-label-sm text-light-on-primary hover:underline" data-design-text-token="label-sm">Perpustakaan</a>
+          <span class="text-light-on-primary-container" aria-hidden="true">•</span>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="font-label text-label-sm text-light-on-primary underline" data-design-text-token="label-sm">Katalog Komoditas</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar Utama -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-3.5 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">spa</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Institut Pertanian</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Akademik &amp; Kebun Percobaan</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Navigasi Utama">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Beranda</a>
+          <a href="../beranda/Beranda.html#visi-misi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Profil</a>
+          <a href="../berita/Berita.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Pengumuman</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1" data-design-text-token="label-lg">Komoditas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#portal-admin" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Portal Admin</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Menu Mobile -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-4">
+        <nav class="flex flex-col gap-3" aria-label="Navigasi Seluler">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="../beranda/Beranda.html#visi-misi" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Profil</a>
+          <a href="../berita/Berita.html" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Pengumuman</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="font-label text-label-lg text-light-primary py-1" data-design-text-token="label-lg">Komoditas</a>
+          <a href="#portal-admin" class="mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Portal Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-8 md:py-12 flex flex-col gap-gutter-xl">
+      <!-- Breadcrumb & Tombol Kembali -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <nav class="flex flex-wrap items-center gap-2 font-body text-body-md text-light-on-surface-variant" aria-label="Breadcrumb">
+          <a href="../beranda/Beranda.html" class="hover:text-light-primary hover:underline" data-design-text-token="body-md">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="hover:text-light-primary hover:underline" data-design-text-token="body-md">Katalog Komoditas</a>
+          <span aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Padi Sawah IPB 3S</span>
+        </nav>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../katalog-komoditas/KatalogKomoditas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change self-start sm:self-auto">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Kembali ke Katalog</span>
+        </a>
+      </div>
+
+      <!-- Konten Utama Detail Komoditas -->
+      <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Foto Utama -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <img src="images/image_1.png" alt="Foto utama tanaman Padi Sawah varietas IPB 3S di Blok A-01 Kebun Percobaan" class="w-full h-72 md:h-96 object-cover">
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Dokumentasi lapangan petak pengamatan Blok A-01, Kebun Percobaan Cikabayan.
+          </p>
+        </div>
+
+        <!-- Spesifikasi & Deskripsi -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Tanaman Pangan</span>
+              </span>
+              <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">SLUG: padi-sawah-ipb-3s</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Padi Sawah — Varietas IPB 3S
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant italic" data-design-text-token="body-lg">
+              Oryza sativa L.
+            </p>
+          </div>
+
+          <!-- Grid Spesifikasi Blok / Varietas / Musim Tanam -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lokasi Blok</span>
+              <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok A-01 (Sektor Barat)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Varietas</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">IPB 3S (Tipe Baru)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Musim Tanam</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Musim Hujan (Okt – Mar)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Potensi Hasil</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">11,2 Ton/Ha GKG</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Umur Panen</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">112 Hari Setelah Tanam</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Penanggung Jawab</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Lab. Pemuliaan Tanaman IP</span>
+            </div>
+          </div>
+
+          <!-- Deskripsi Lengkap -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Deskripsi Lengkap Komoditas</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Padi Sawah varietas IPB 3S merupakan padi tipe baru hasil pemuliaan Institut Pertanian yang dirancang memiliki malai lebat (rata-rata 220–250 gabah per malai), batang kokoh sehingga tahan rebah, serta daun bendera tegak yang mendukung efisiensi fotosintesis.
+            </p>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Pada petak pengamatan Blok A-01, varietas ini ditanam menggunakan sistem tanam jajar legowo 2:1 dengan pengelolaan hara terpadu. Varietas IPB 3S menunjukkan ketahanan baik terhadap penyakit hawar daun bakteri dan menghasilkan tekstur nasi pulen dengan kadar amilosa sekitar 21,5%.
+            </p>
+          </div>
+
+          <!-- Tombol Kembali Bawah -->
+          <div class="pt-2">
+            <a href="../katalog-komoditas/KatalogKomoditas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Kembali ke Katalog</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Footer Konsisten -->
+    <footer class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-10 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Institut Pertanian (IP)</span>
+          <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+            Jl. Raya Kebun Percobaan No. 1, Bogor 16680, Jawa Barat.
+          </p>
+          <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+            Surel: humas@ip.ac.id • Telp: (0251) 8622-642
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Navigasi</span>
+          <a href="../beranda/Beranda.html" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Beranda</a>
+          <a href="../berita/Berita.html" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Berita &amp; Liputan</a>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Katalog Komoditas</a>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Akses Cepat Akademik</span>
+          <a href="#siakad" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">SIAKAD Mahasiswa &amp; Dosen</a>
+          <a href="#elearning" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">E-Learning Terpadu</a>
+          <a href="#perpustakaan" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Perpustakaan &amp; Repositori</a>
+        </div>
+      </div>
+      <div class="border-t border-light-primary-container">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">© 2026 Institut Pertanian. Seluruh hak cipta dilindungi.</span>
+          <span class="font-mono text-mono-md text-light-on-primary" data-design-text-token="mono-md">Portal Kebun Percobaan v2.4</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.hasAttribute('hidden');
+        if (isHidden) { mobileMenu.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+        else { mobileMenu.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+  </script>
+
+
+</body></html>

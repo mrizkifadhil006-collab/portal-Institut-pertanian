@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Komoditas Kebun Percobaan — Portal Institut Pertanian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#8A5A19',
+        'on-accent': '#FFFFFF',
+        'success': '#1B6E3D',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6300',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#86AF99',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E7DB',
+        'light-on-secondary-container': '#58685F',
+        'light-tertiary': '#401B1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A302F',
+        'light-on-tertiary-container': '#D29895',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#F9FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#B9CBBF',
+        'dark-on-secondary': '#25342C',
+        'dark-secondary-container': '#3D4D44',
+        'dark-on-secondary-container': '#ABBCB1',
+        'dark-tertiary': '#F5B7B4',
+        'dark-on-tertiary': '#4C2524',
+        'dark-tertiary-container': '#5A302F',
+        'dark-on-tertiary-container': '#D29895',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Topbar Kontak & Akses Cepat -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-1">
+          <span class="inline-flex items-center gap-1.5 font-body text-body-md text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md">Jl. Raya Kebun Percobaan No. 1, Bogor 16680</span>
+          </span>
+          <a href="mailto:humas@ip.ac.id" class="inline-flex items-center gap-1.5 font-body text-body-md text-light-on-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span data-design-text-token="body-md">humas@ip.ac.id</span>
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1" aria-label="Akses Cepat">
+          <a href="#siakad" class="font-label text-label-sm text-light-on-primary hover:underline" data-design-text-token="label-sm">SIAKAD</a>
+          <span class="text-light-on-primary-container" aria-hidden="true">•</span>
+          <a href="#elearning" class="font-label text-label-sm text-light-on-primary hover:underline" data-design-text-token="label-sm">E-Learning</a>
+          <span class="text-light-on-primary-container" aria-hidden="true">•</span>
+          <a href="#perpustakaan" class="font-label text-label-sm text-light-on-primary hover:underline" data-design-text-token="label-sm">Perpustakaan</a>
+          <span class="text-light-on-primary-container" aria-hidden="true">•</span>
+          <a href="KatalogKomoditas.html" class="font-label text-label-sm text-light-on-primary underline" data-design-text-token="label-sm">Katalog Komoditas</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar Utama -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-3.5 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">spa</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Institut Pertanian</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Akademik &amp; Kebun Percobaan</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Navigasi Utama">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Beranda</a>
+          <a href="../beranda/Beranda.html#visi-misi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Profil</a>
+          <a href="../berita/Berita.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Pengumuman</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="KatalogKomoditas.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1" data-design-text-token="label-lg">Komoditas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#portal-admin" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Portal Admin</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Menu Mobile -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-4">
+        <nav class="flex flex-col gap-3" aria-label="Navigasi Seluler">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="../beranda/Beranda.html#visi-misi" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Profil</a>
+          <a href="../berita/Berita.html" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Pengumuman</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant py-1" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="KatalogKomoditas.html" class="font-label text-label-lg text-light-primary py-1" data-design-text-token="label-lg">Komoditas</a>
+          <a href="#portal-admin" class="mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Portal Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-8 md:py-12 flex flex-col gap-gutter-xl">
+      <!-- Header & Form Pencarian Judul / Lokasi Blok -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Modul Kebun Percobaan Cikabayan</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">
+            Katalog Komoditas Kebun Percobaan
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Telusuri komoditas tanaman pangan dan hortikultura yang sedang dibudidayakan di lahan percobaan berdasarkan nama komoditas, varietas, atau lokasi blok.
+          </p>
+        </div>
+
+        <form id="commodity-search-form" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md:col-span-4 flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Judul Komoditas / Varietas</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-title" type="search" placeholder="Contoh: Padi Sawah, IPB 3S, Kedelai..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="md:col-span-4 flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Lokasi Blok</span>
+            <input id="search-block" type="text" placeholder="Contoh: Blok A-01, Blok B-02..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <div class="md:col-span-4 flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cari Komoditas</span>
+            </button>
+            <!-- COMPONENT: button-secondary -->
+            <button id="reset-filter-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Baris Status Hasil -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p id="result-summary" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+          Menampilkan 6 dari 6 komoditas terdaftar
+        </p>
+        <button id="toggle-empty-demo" type="button" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">
+          Pratinjau Empty State
+        </button>
+      </div>
+
+      <!-- Grid Kartu Komoditas -->
+      <section id="commodity-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch" aria-label="Daftar Komoditas">
+        <!-- Kartu 1 -->
+        <article data-title="padi sawah varietas ipb 3s" data-block="blok a-01" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div>
+            <img src="images/image_1.png" alt="Padi Sawah Varietas IPB 3S di Blok A-01" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok A-01</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Musim Hujan</span>
+                </span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Padi Sawah</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Varietas: IPB 3S • Luas Plot: 1,2 Ha</p>
+            </div>
+          </div>
+          <footer class="px-gutter-lg py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../detail-komoditas/DetailKomoditas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+              <span data-design-text-token="label-lg">Lihat Detail Komoditas</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article data-title="kedelai hitam detam 1" data-block="blok b-02" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div>
+            <img src="images/image_2.png" alt="Kedelai Hitam Detam 1 di Blok B-02" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok B-02</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Musim Kemarau</span>
+                </span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kedelai Hitam</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Varietas: Detam 1 • Luas Plot: 0,8 Ha</p>
+            </div>
+          </div>
+          <footer class="px-gutter-lg py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../detail-komoditas/DetailKomoditas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+              <span data-design-text-token="label-lg">Lihat Detail Komoditas</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article data-title="jagung hibrida bima 20 uri" data-block="blok c-04" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div>
+            <img src="images/image_3.png" alt="Jagung Hibrida Bima 20 URI di Blok C-04" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok C-04</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Musim Hujan</span>
+                </span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Jagung Hibrida</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Varietas: Bima 20 URI • Luas Plot: 1,5 Ha</p>
+            </div>
+          </div>
+          <footer class="px-gutter-lg py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../detail-komoditas/DetailKomoditas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+              <span data-design-text-token="label-lg">Lihat Detail Komoditas</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Kartu 4 -->
+        <article data-title="cabai merah keriting ipb ch3" data-block="blok d-01" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div>
+            <img src="images/image_4.png" alt="Cabai Merah Keriting IPB CH3 di Blok D-01" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok D-01</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Sepanjang Tahun</span>
+                </span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cabai Merah Keriting</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Varietas: IPB CH3 • Luas Plot: 0,4 Ha</p>
+            </div>
+          </div>
+          <footer class="px-gutter-lg py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../detail-komoditas/DetailKomoditas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+              <span data-design-text-token="label-lg">Lihat Detail Komoditas</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Kartu 5 -->
+        <article data-title="padi gogo inpago 12 agritan" data-block="blok a-03" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div>
+            <img src="images/image_1.png" alt="Padi Gogo Inpago 12 Agritan di Blok A-03" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok A-03</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Musim Hujan</span>
+                </span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Padi Gogo</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Varietas: Inpago 12 Agritan • Luas Plot: 0,9 Ha</p>
+            </div>
+          </div>
+          <footer class="px-gutter-lg py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../detail-komoditas/DetailKomoditas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+              <span data-design-text-token="label-lg">Lihat Detail Komoditas</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Kartu 6 -->
+        <article data-title="jagung manis bonanza f1" data-block="blok c-02" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="commodity-card h-full flex flex-col justify-between bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div>
+            <img src="images/image_3.png" alt="Jagung Manis Bonanza F1 di Blok C-02" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Blok C-02</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Musim Kemarau</span>
+                </span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Jagung Manis</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Varietas: Bonanza F1 • Luas Plot: 0,6 Ha</p>
+            </div>
+          </div>
+          <footer class="px-gutter-lg py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+            <a href="../detail-komoditas/DetailKomoditas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+              <span data-design-text-token="label-lg">Lihat Detail Komoditas</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Empty State -->
+      <section id="commodity-empty-state" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-10 text-center flex flex-col items-center gap-gutter-sm" aria-live="polite">
+        <div class="w-14 h-14 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">psychiatry</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Komoditas Tidak Ditemukan</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+          Tidak ada komoditas yang sesuai dengan kata kunci judul atau lokasi blok yang Anda masukkan. Periksa kembali kode blok atau atur ulang pencarian.
+        </p>
+        <button id="empty-reset-btn" type="button" class="mt-2 inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tampilkan Semua Komoditas</span>
+        </button>
+      </section>
+
+      <!-- Paginasi -->
+      <nav id="pagination-bar" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant" aria-label="Paginasi Katalog">
+        <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Halaman 1 dari 2</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" disabled class="inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant opacity-50 cursor-not-allowed font-label text-label-sm" data-design-text-token="label-sm">
+            Sebelumnya
+          </button>
+          <button type="button" aria-current="page" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1</button>
+          <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</button>
+          <button type="button" class="inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+            Berikutnya
+          </button>
+        </div>
+      </nav>
+    </main>
+
+    <!-- Footer Konsisten -->
+    <footer class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-10 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Institut Pertanian (IP)</span>
+          <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+            Jl. Raya Kebun Percobaan No. 1, Bogor 16680, Jawa Barat.
+          </p>
+          <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+            Surel: humas@ip.ac.id • Telp: (0251) 8622-642
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Navigasi</span>
+          <a href="../beranda/Beranda.html" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Beranda</a>
+          <a href="../berita/Berita.html" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Berita &amp; Liputan</a>
+          <a href="KatalogKomoditas.html" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Katalog Komoditas</a>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <span class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Akses Cepat Akademik</span>
+          <a href="#siakad" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">SIAKAD Mahasiswa &amp; Dosen</a>
+          <a href="#elearning" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">E-Learning Terpadu</a>
+          <a href="#perpustakaan" class="font-body text-body-md text-light-on-primary hover:underline" data-design-text-token="body-md">Perpustakaan &amp; Repositori</a>
+        </div>
+      </div>
+      <div class="border-t border-light-primary-container">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">© 2026 Institut Pertanian. Seluruh hak cipta dilindungi.</span>
+          <span class="font-mono text-mono-md text-light-on-primary" data-design-text-token="mono-md">Portal Kebun Percobaan v2.4</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.hasAttribute('hidden');
+        if (isHidden) { mobileMenu.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+        else { mobileMenu.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+
+    const form = document.getElementById('commodity-search-form');
+    const titleInput = document.getElementById('search-title');
+    const blockInput = document.getElementById('search-block');
+    const cards = document.querySelectorAll('.commodity-card');
+    const gridEl = document.getElementById('commodity-grid');
+    const emptyEl = document.getElementById('commodity-empty-state');
+    const paginationEl = document.getElementById('pagination-bar');
+    const summaryEl = document.getElementById('result-summary');
+    const resetBtn = document.getElementById('reset-filter-btn');
+    const emptyResetBtn = document.getElementById('empty-reset-btn');
+    const toggleEmptyDemo = document.getElementById('toggle-empty-demo');
+
+    function applyFilter(e) {
+      if (e) e.preventDefault();
+      const tq = (titleInput.value || '').trim().toLowerCase();
+      const bq = (blockInput.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const t = card.getAttribute('data-title') || '';
+        const b = card.getAttribute('data-block') || '';
+        const matchT = !tq || t.includes(tq);
+        const matchB = !bq || b.includes(bq);
+        if (matchT && matchB) {
+          card.removeAttribute('hidden');
+          visible++;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      summaryEl.textContent = 'Menampilkan ' + visible + ' dari ' + cards.length + ' komoditas terdaftar';
+      if (visible === 0) {
+        gridEl.setAttribute('hidden', '');
+        paginationEl.setAttribute('hidden', '');
+        emptyEl.removeAttribute('hidden');
+      } else {
+        gridEl.removeAttribute('hidden');
+        paginationEl.removeAttribute('hidden');
+        emptyEl.setAttribute('hidden', '');
+      }
+    }
+
+    function resetAll() {
+      titleInput.value = '';
+      blockInput.value = '';
+      applyFilter();
+    }
+
+    if (form) form.addEventListener('submit', applyFilter);
+    if (resetBtn) resetBtn.addEventListener('click', resetAll);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+    if (toggleEmptyDemo) {
+      toggleEmptyDemo.addEventListener('click', () => {
+        titleInput.value = 'Komoditas Tidak Ada';
+        applyFilter();
+      });
+    }
+  </script>
+
+
+</body></html>

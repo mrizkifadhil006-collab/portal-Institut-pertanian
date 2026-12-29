@@ -4,18 +4,18 @@
             <div class="lg:col-span-4">
                 <div class="flex items-center gap-gutter-sm mb-gutter-md">
                     <span class="w-12 h-12 rounded bg-light-primary-container border-2 border-gold-accent flex items-center justify-center shrink-0">
-                        <span class="font-display text-[20px] font-bold text-light-secondary-container leading-none">URI</span>
+                        <span class="font-display text-[20px] font-bold text-light-secondary-container leading-none">IP</span>
                     </span>
                     <div>
-                        <p class="font-headline text-headline-md text-white leading-tight">Universitas Republik Indonesia</p>
-                        <p class="font-label text-label-sm text-light-secondary-container tracking-[0.16em] uppercase mt-1">Unggul ? Berintegritas ? Berdaya Saing</p>
+                        <p class="font-headline text-headline-md text-white leading-tight">Institut Pertanian</p>
+                        <p class="font-label text-label-sm text-light-secondary-container tracking-[0.16em] uppercase mt-1">Unggul &bull; Berintegritas &bull; Berkelanjutan</p>
                     </div>
                 </div>
                 <p class="text-body-md text-light-primary-fixed/90 leading-7 max-w-sm">Perguruan tinggi yang berkomitmen pada pendidikan bermutu, riset berdampak, dan pengabdian bagi kemajuan bangsa.</p>
                 <div class="mt-gutter-lg flex flex-col gap-3 text-body-sm text-light-primary-fixed">
-                    <span class="inline-flex items-start gap-3"><span class="material-symbols-outlined text-[18px] text-gold-accent mt-0.5" aria-hidden="true">location_on</span><span>Jl. Pendidikan No. 1, Jakarta Pusat 10110, Indonesia</span></span>
+                    <span class="inline-flex items-start gap-3"><span class="material-symbols-outlined text-[18px] text-gold-accent mt-0.5" aria-hidden="true">location_on</span><span>Jl. Raya Kebun Percobaan No. 1, Bogor 16680, Indonesia</span></span>
                     <span class="inline-flex items-center gap-3"><span class="material-symbols-outlined text-[18px] text-gold-accent" aria-hidden="true">call</span><span>(021) 555-0123</span></span>
-                    <span class="inline-flex items-center gap-3"><span class="material-symbols-outlined text-[18px] text-gold-accent" aria-hidden="true">mail</span><a href="mailto:humas@uri.ac.id" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">humas@uri.ac.id</a></span>
+                    <span class="inline-flex items-center gap-3"><span class="material-symbols-outlined text-[18px] text-gold-accent" aria-hidden="true">mail</span><a href="mailto:humas@ip.ac.id" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">humas@ip.ac.id</a></span>
                 </div>
             </div>
 
@@ -25,9 +25,10 @@
                     <li><a href="{{ route('home') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Beranda</a></li>
                     <li><a href="{{ route('profile') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Profil</a></li>
                     <li><a href="{{ route('news.index') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Berita</a></li>
-                    <li><a href="{{ route('achievements') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Prestasi</a></li>
+                    <li><a href="{{ route('home') }}#pengumuman" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Pengumuman</a></li>
                     <li><a href="{{ route('programs') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Program Studi</a></li>
                     <li><a href="{{ route('facilities') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Fasilitas</a></li>
+                    <li><a href="{{ route('commodities.index') }}" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Komoditas</a></li>
                 </ul>
             </div>
 
@@ -66,10 +67,10 @@
     </div>
     <div class="border-t border-white/15">
         <div class="container-page py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-body-sm text-light-primary-fixed/80">
-            <p>? {{ date('Y') }} Universitas Republik Indonesia. Seluruh hak cipta dilindungi.</p>
+            <p>&copy; {{ date('Y') }} Institut Pertanian. Seluruh hak cipta dilindungi.</p>
             <div class="flex items-center gap-4">
                 <a href="#" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Kebijakan Privasi</a>
-                <span class="text-gold-accent/50" aria-hidden="true">?</span>
+                <span class="text-gold-accent/50" aria-hidden="true">&bull;</span>
                 <a href="#" class="hover:text-light-secondary-container transition-colors duration-state-change ease-state-change">Aksesibilitas</a>
             </div>
         </div>

@@ -67,7 +67,7 @@ class PublicSiteController extends Controller
                 'Menyelenggarakan pendidikan tinggi yang bermutu, inklusif, dan relevan dengan kebutuhan bangsa.',
                 'Mengembangkan riset dan inovasi yang berkontribusi pada kemajuan ilmu pengetahuan dan kesejahteraan masyarakat.',
                 'Melaksanakan pengabdian kepada masyarakat berbasis kebutuhan dan potensi daerah.',
-                'Membangun tata kelola universitas yang transparan, akuntabel, dan berkelanjutan.',
+                'Membangun tata kelola institut yang transparan, akuntabel, dan berkelanjutan.',
                 'Memperluas jejaring kerja sama nasional dan internasional untuk penguatan tridarma perguruan tinggi.',
             ],
         ]);
@@ -171,7 +171,7 @@ class PublicSiteController extends Controller
             [
                 'eyebrow' => 'Penerimaan Mahasiswa Baru',
                 'title' => 'Membentuk Pemimpin Bangsa Berintegritas dan Berdaya Saing Global',
-                'desc' => 'Universitas Republik Indonesia berkomitmen menyelenggarakan pendidikan tinggi bermutu yang mengintegrasikan riset, pengabdian, dan nilai kebangsaan dalam 12 fakultas terakreditasi Unggul.',
+                'desc' => 'Institut Pertanian berkomitmen menyelenggarakan pendidikan tinggi bermutu yang mengintegrasikan riset, pengabdian, dan nilai kebangsaan dalam 12 fakultas terakreditasi Unggul.',
                 'image' => asset('images/hero-campus.svg'),
                 'primary' => ['label' => 'Jelajahi Program Studi', 'url' => route('programs')],
                 'secondary' => ['label' => 'Profil Universitas', 'url' => route('profile')],
@@ -179,15 +179,15 @@ class PublicSiteController extends Controller
             [
                 'eyebrow' => 'Riset & Inovasi',
                 'title' => 'Riset Berdampak untuk Kemajuan Ilmu Pengetahuan dan Bangsa',
-                'desc' => 'Pusat riset dan laboratorium terpadu URI mendorong kolaborasi lintas disiplin untuk menghasilkan inovasi yang bermanfaat bagi masyarakat dan industri nasional.',
+                'desc' => 'Pusat riset dan laboratorium terpadu IP mendorong kolaborasi lintas disiplin untuk menghasilkan inovasi yang bermanfaat bagi masyarakat dan industri nasional.',
                 'image' => asset('images/campus-lab.svg'),
                 'primary' => ['label' => 'Lihat Fasilitas', 'url' => route('facilities')],
                 'secondary' => ['label' => 'Berita Terkini', 'url' => route('news.index')],
             ],
             [
                 'eyebrow' => 'Prestasi Mahasiswa',
-                'title' => 'Mahasiswa URI Mengukir Prestasi di Tingkat Nasional dan Dunia',
-                'desc' => 'Dukungan pembinaan dan ekosistem akademik yang kuat mengantarkan mahasiswa URI meraih penghargaan bergengsi di berbagai kompetisi.',
+                'title' => 'Mahasiswa IP Mengukir Prestasi di Tingkat Nasional dan Dunia',
+                'desc' => 'Dukungan pembinaan dan ekosistem akademik yang kuat mengantarkan mahasiswa IP meraih penghargaan bergengsi di berbagai kompetisi.',
                 'image' => asset('images/campus-auditorium.svg'),
                 'primary' => ['label' => 'Lihat Prestasi', 'url' => route('achievements')],
                 'secondary' => ['label' => 'Baca Berita', 'url' => route('news.index')],
@@ -209,9 +209,9 @@ class PublicSiteController extends Controller
     {
         return [
             'name' => 'Prof. Dr. H. Suryaman Pratama, M.Si.',
-            'role' => 'Rektor Universitas Republik Indonesia',
+            'role' => 'Rektor Institut Pertanian',
             'photo' => asset('images/leader-rector.svg'),
-            'quote' => 'Universitas Republik Indonesia hadir untuk mencetak generasi yang tidak hanya unggul secara intelektual, tetapi juga berkarakter, berintegritas, dan siap mengabdi bagi kemajuan bangsa. Kami berkomitmen menjadikan kampus ini sebagai ruang tumbuhnya pemimpin masa depan yang berdaya saing global.',
+            'quote' => 'Institut Pertanian hadir untuk mencetak generasi yang tidak hanya unggul secara intelektual, tetapi juga berkarakter, berintegritas, dan siap mengabdi bagi kemajuan bangsa. Kami berkomitmen menjadikan kampus ini sebagai ruang tumbuhnya pemimpin masa depan yang berdaya saing global.',
             'message' => 'Melalui penguatan tridarma perguruan tinggi, kami terus bertransformasi membangun ekosistem pembelajaran yang adaptif, riset yang berdampak, serta pengabdian yang menyentuh kebutuhan nyata masyarakat.',
         ];
     }
@@ -230,8 +230,8 @@ class PublicSiteController extends Controller
     {
         return [
             ['name' => 'Raka Aditya', 'role' => 'Alumni Fakultas Teknik, 2022', 'quote' => 'Dukungan laboratorium riset dan bimbingan dosen di Fakultas Teknik membekali tim kami hingga menjuarai kompetisi robotika di Tokyo.', 'avatar' => 'RA'],
-            ['name' => 'Nadia Larasati', 'role' => 'Mahasiswa Fakultas Hukum, 2023', 'quote' => 'Ekosistem akademik URI mendorong saya berani bersaing di level internasional. Fasilitas moot court dan dosen pembimbing sangat membantu.', 'avatar' => 'NL'],
-            ['name' => 'Dr. Bambang Wicaksono', 'role' => 'Mitra Industri', 'quote' => 'Kolaborasi riset dengan URI menghasilkan solusi nyata bagi industri. Lulusannya adaptif, kompeten, dan memiliki etos kerja yang kuat.', 'avatar' => 'BW'],
+            ['name' => 'Nadia Larasati', 'role' => 'Mahasiswa Fakultas Hukum, 2023', 'quote' => 'Ekosistem akademik IP mendorong saya berani bersaing di level internasional. Fasilitas moot court dan dosen pembimbing sangat membantu.', 'avatar' => 'NL'],
+            ['name' => 'Dr. Bambang Wicaksono', 'role' => 'Mitra Industri', 'quote' => 'Kolaborasi riset dengan IP menghasilkan solusi nyata bagi industri. Lulusannya adaptif, kompeten, dan memiliki etos kerja yang kuat.', 'avatar' => 'BW'],
         ];
     }
 

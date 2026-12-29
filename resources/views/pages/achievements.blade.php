@@ -1,8 +1,8 @@
-﻿<x-layouts.app title="Prestasi" metaDescription="Prestasi mahasiswa dan penghargaan Universitas Republik Indonesia.">
+<x-layouts.app title="Prestasi" metaDescription="Prestasi mahasiswa dan penghargaan Institut Pertanian.">
     <x-page-header
-        eyebrow="Kebanggaan URI"
+        eyebrow="Kebanggaan IP"
         title="Prestasi Mahasiswa & Penghargaan"
-        description="Daftar capaian mahasiswa, tim, dan sivitas akademika Universitas Republik Indonesia di berbagai tingkat kompetisi."
+        description="Daftar capaian mahasiswa, tim, dan sivitas akademika Institut Pertanian di berbagai tingkat kompetisi."
         :breadcrumbs="[['label' => 'Beranda', 'url' => route('home')], ['label' => 'Prestasi', 'url' => route('achievements')]]"
     />
 

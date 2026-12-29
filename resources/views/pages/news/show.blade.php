@@ -1,4 +1,4 @@
-﻿<x-layouts.app :title="$article['title']" :metaDescription="$article['excerpt']">
+<x-layouts.app :title="$article['title']" :metaDescription="$article['excerpt']">
     <section class="bg-light-surface border-b border-light-outline-variant">
         <div class="container-page py-8 md:py-10">
             <nav aria-label="Breadcrumb" class="mb-gutter-md">
@@ -45,7 +45,7 @@
                             <div class="w-11 h-11 rounded-full bg-light-primary text-light-secondary-container flex items-center justify-center font-label text-label-lg">HU</div>
                             <div>
                                 <p class="font-title text-title-md text-light-primary">{{ $article['author'] }}</p>
-                                <p class="text-body-sm text-light-on-surface-variant">Universitas Republik Indonesia</p>
+                                <p class="text-body-sm text-light-on-surface-variant">Institut Pertanian</p>
                             </div>
                         </div>
                         <a href="{{ route('news.index') }}" class="inline-flex items-center gap-2 font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change ease-state-change">

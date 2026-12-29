@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login Admin - Universitas Republik Indonesia</title>
+    <title>Login Admin - Institut Pertanian</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=PT+Sans:wght@400;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
                 <span class="material-symbols-outlined text-[40px]" aria-hidden="true">account_balance</span>
             </div>
             <div>
-                <p class="font-headline text-headline-lg text-light-on-primary">Portal Administrasi URI</p>
+                <p class="font-headline text-headline-lg text-light-on-primary">Portal Administrasi IP</p>
                 <p class="font-body text-body-md text-light-primary-fixed">Sistem Manajemen Konten &amp; Data Kemahasiswaan</p>
             </div>
         </div>
@@ -75,7 +75,7 @@
         <div class="text-center">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary-container hover:underline">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-                <span>Kembali ke Portal Publik URI</span>
+                <span>Kembali ke Portal Publik Institut Pertanian</span>
             </a>
         </div>
     </main>

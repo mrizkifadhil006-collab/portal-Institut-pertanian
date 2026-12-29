@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ isset($title) ? $title . ' - Admin Portal URI' : 'Admin Portal URI' }}</title>
+    <title>{{ isset($title) ? $title . ' - Admin Portal IP' : 'Admin Portal IP' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=PT+Sans:wght@400;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
                     <span class="material-symbols-outlined text-[28px]" aria-hidden="true">account_balance</span>
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-headline text-[18px] leading-tight text-light-on-primary">Admin Portal URI</span>
+                    <span class="font-headline text-[18px] leading-tight text-light-on-primary">Admin Portal IP</span>
                     <span class="font-label text-label-sm text-light-secondary-container">Manajemen Konten</span>
                 </div>
             </div>

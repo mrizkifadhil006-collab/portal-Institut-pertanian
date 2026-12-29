@@ -1,4 +1,4 @@
-﻿<x-layouts.app title="Fasilitas" metaDescription="Fasilitas kampus Universitas Republik Indonesia untuk mendukung pembelajaran, riset, dan kehidupan mahasiswa.">
+<x-layouts.app title="Fasilitas" metaDescription="Fasilitas kampus Institut Pertanian untuk mendukung pembelajaran, riset, dan kehidupan mahasiswa.">
     <x-page-header
         eyebrow="Lingkungan Kampus"
         title="Fasilitas Kampus Terpadu"
@@ -11,7 +11,7 @@
             <div class="mb-gutter-xl max-w-3xl">
                 <p class="font-label text-label-md text-light-secondary uppercase tracking-[0.18em] mb-3">Sarana & Prasarana</p>
                 <h2 class="font-headline text-headline-lg text-light-primary text-balance">Fasilitas untuk Mendukung Keunggulan</h2>
-                <p class="mt-3 text-body-md text-light-on-surface-variant leading-7">Universitas Republik Indonesia menyediakan berbagai fasilitas yang dirancang untuk menciptakan pengalaman belajar yang berkualitas, kolaboratif, dan berorientasi pada masa depan.</p>
+                <p class="mt-3 text-body-md text-light-on-surface-variant leading-7">Institut Pertanian menyediakan berbagai fasilitas yang dirancang untuk menciptakan pengalaman belajar yang berkualitas, kolaboratif, dan berorientasi pada masa depan.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
@@ -42,7 +42,7 @@
                 <div class="lg:col-span-5">
                     <p class="font-label text-label-md text-light-secondary uppercase tracking-[0.18em] mb-3">Kehidupan Kampus</p>
                     <h2 class="font-headline text-headline-lg text-light-primary text-balance">Lingkungan yang Mendukung Tumbuh dan Berkarya</h2>
-                    <p class="mt-gutter-md text-body-md text-light-on-surface-variant leading-7">Dari ruang belajar hingga ruang kolaborasi, setiap fasilitas di URI dirancang untuk mendorong interaksi, kreativitas, dan prestasi sivitas akademika.</p>
+                    <p class="mt-gutter-md text-body-md text-light-on-surface-variant leading-7">Dari ruang belajar hingga ruang kolaborasi, setiap fasilitas di IP dirancang untuk mendorong interaksi, kreativitas, dan prestasi sivitas akademika.</p>
                     <ul class="mt-gutter-lg flex flex-col gap-3">
                         @foreach (['Akses perpustakaan digital dan ruang baca nyaman', 'Laboratorium modern untuk riset dan praktikum', 'Ruang kegiatan mahasiswa dan pusat konvensi', 'Fasilitas olahraga dan hunian kampus yang aman'] as $point)
                             <li class="flex items-start gap-3 text-body-md text-light-on-surface">
@@ -54,14 +54,14 @@
                 </div>
                 <div class="lg:col-span-7 grid grid-cols-2 gap-gutter-md">
                     <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-                        <img src="{{ asset('images/campus-library.svg') }}" alt="Perpustakaan Pusat URI" class="w-full h-full object-cover aspect-[4/5]" loading="lazy">
+                        <img src="{{ asset('images/campus-library.svg') }}" alt="Perpustakaan Pusat IP" class="w-full h-full object-cover aspect-[4/5]" loading="lazy">
                     </div>
                     <div class="flex flex-col gap-gutter-md">
                         <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-                            <img src="{{ asset('images/campus-auditorium.svg') }}" alt="Balairung dan Pusat Konvensi URI" class="w-full h-full object-cover aspect-[4/3]" loading="lazy">
+                            <img src="{{ asset('images/campus-auditorium.svg') }}" alt="Balairung dan Pusat Konvensi IP" class="w-full h-full object-cover aspect-[4/3]" loading="lazy">
                         </div>
                         <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
-                            <img src="{{ asset('images/campus-sports.svg') }}" alt="Kompleks Olahraga Mahasiswa URI" class="w-full h-full object-cover aspect-[4/3]" loading="lazy">
+                            <img src="{{ asset('images/campus-sports.svg') }}" alt="Kompleks Olahraga Mahasiswa IP" class="w-full h-full object-cover aspect-[4/3]" loading="lazy">
                         </div>
                     </div>
                 </div>

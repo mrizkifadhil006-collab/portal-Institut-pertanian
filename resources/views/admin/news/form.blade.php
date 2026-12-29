@@ -14,7 +14,7 @@
 
     <label class="flex flex-col gap-gutter-xs w-full">
         <span class="font-label text-label-md text-light-on-surface">Judul Berita</span>
-        <input type="text" name="title" value="{{ old('title', $editing?->title) }}" placeholder="Contoh: URI Jalin Kerja Sama Riset Nasional" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <input type="text" name="title" value="{{ old('title', $editing?->title) }}" placeholder="Contoh: IP Jalin Kerja Sama Riset Nasional" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
     </label>
 
     <label class="flex flex-col gap-gutter-xs w-full">
@@ -33,7 +33,7 @@
         </label>
         <label class="flex flex-col gap-gutter-xs w-full">
             <span class="font-label text-label-md text-light-on-surface">Penulis</span>
-            <input type="text" name="author_name" value="{{ old('author_name', $editing?->author_name ?? 'Humas URI') }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input type="text" name="author_name" value="{{ old('author_name', $editing?->author_name ?? 'Humas IP') }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
         </label>
     </div>
 

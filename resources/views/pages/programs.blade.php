@@ -1,8 +1,8 @@
-﻿<x-layouts.app title="Program Studi" metaDescription="Daftar fakultas dan program studi Universitas Republik Indonesia.">
+<x-layouts.app title="Program Studi" metaDescription="Daftar fakultas dan program studi Institut Pertanian.">
     <x-page-header
         eyebrow="Pendidikan"
         title="Fakultas & Program Studi"
-        description="Temukan bidang ilmu yang sesuai dengan minat dan cita-cita Anda di 12 fakultas Universitas Republik Indonesia."
+        description="Temukan bidang ilmu yang sesuai dengan minat dan cita-cita Anda di 12 fakultas Institut Pertanian."
         :breadcrumbs="[['label' => 'Beranda', 'url' => route('home')], ['label' => 'Program Studi', 'url' => route('programs')]]"
     />
 
@@ -11,7 +11,7 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
                 <div>
                     <p class="font-label text-label-md text-light-secondary uppercase tracking-[0.18em] mb-3">Jelajahi Fakultas</p>
-                    <h2 class="font-headline text-headline-lg text-light-primary text-balance">Program Pendidikan di URI</h2>
+                    <h2 class="font-headline text-headline-lg text-light-primary text-balance">Program Pendidikan di IP</h2>
                     <p class="mt-3 text-body-md text-light-on-surface-variant max-w-2xl leading-7">Seluruh program studi dirancang untuk menghasilkan lulusan yang kompeten, berkarakter, dan siap berkontribusi di tingkat nasional maupun global.</p>
                 </div>
                 <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md shrink-0">
@@ -58,10 +58,10 @@
         <div class="container-page py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
             <div>
                 <h2 class="font-headline text-headline-lg text-white text-balance">Butuh informasi lebih lanjut?</h2>
-                <p class="mt-3 text-body-md text-light-primary-fixed/90 max-w-2xl">Tim admisi URI siap membantu Anda memilih program studi yang tepat dan menjawab pertanyaan seputar pendaftaran.</p>
+                <p class="mt-3 text-body-md text-light-primary-fixed/90 max-w-2xl">Tim admisi IP siap membantu Anda memilih program studi yang tepat dan menjawab pertanyaan seputar pendaftaran.</p>
             </div>
             <a href="{{ route('profile') }}" class="inline-flex items-center gap-2 rounded bg-light-secondary-container text-light-on-secondary-container px-6 py-3 font-label text-label-lg hover:bg-gold-accent transition-colors duration-state-change ease-state-change shrink-0">
-                <span>Kenali URI Lebih Dekat</span>
+                <span>Kenali Institut Pertanian Lebih Dekat</span>
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
             </a>
         </div>
