@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NewsPostController as AdminNewsPostController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\CommodityController;
 use App\Http\Controllers\PublicSiteController;
 use App\Models\Achievement;
 use App\Models\Announcement;
@@ -20,6 +21,8 @@ Route::get('/fasilitas', [PublicSiteController::class, 'facilities'])->name('fac
 Route::get('/prestasi', [PublicSiteController::class, 'achievements'])->name('achievements');
 Route::get('/berita', [PublicSiteController::class, 'newsIndex'])->name('news.index');
 Route::get('/berita/{slug}', [PublicSiteController::class, 'newsShow'])->name('news.show');
+Route::get('/komoditas', [CommodityController::class, 'publicIndex'])->name('commodities.index');
+Route::get('/komoditas/{slug}', [CommodityController::class, 'publicShow'])->name('commodities.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
@@ -92,6 +95,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::delete('/pengumuman/{announcement}', [AnnouncementController::class, 'destroy'])
             ->name('announcements.destroy')
             ->can('delete', 'announcement');
+
+        Route::resource('commodities', CommodityController::class)->except(['create', 'show', 'edit']);
     });
 
     Route::middleware('role:admin')->group(function () {
